@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superstage Manual</title>
+<meta name="description" content="Manual for Superstage, a JP-8000 supersaw alternative firmware for Mutable Instruments Stages and Behringer Steps">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+a { color: var(--accent); }
+/* Layout: a two-page service sheet. The Steps panel drawing carries every label; the column cards and tables beside and below it are the detail. */
+:root {
+  --paper: #e9ecf0;
+  --card: #ffffff;
+  --ink: #141a24;
+  --muted: #576170;
+  --line: #ccd2da;
+  --accent: #2c64a8;          /* Steps navy, lifted */
+  --accent-soft: #dbe6f3;
+  --zone: #e1e6ec;
+  --led-g: #2fb04a; --led-y: #e8b419; --led-r: #e0392b; --led-off: #9aa3ad;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10141b; --card: #182029; --ink: #e5e9ee; --muted: #9aa5b3; --line: #2b3542;
+    --accent: #7fb0ec; --accent-soft: #1d2b3c; --zone: #1f2833; --led-off: #5a6573;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10141b; --card: #182029; --ink: #e5e9ee; --muted: #9aa5b3; --line: #2b3542;
+  --accent: #7fb0ec; --accent-soft: #1d2b3c; --zone: #1f2833; --led-off: #5a6573;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 26px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; margin: 0; text-wrap: balance; text-transform: uppercase; }
+h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); letter-spacing: 0.02em; }
+h2 { font-size: 1.55rem; letter-spacing: 0.02em; }
+h3 { font-size: 1.08rem; letter-spacing: 0.04em; }
+p { margin: 0; }
+b { font-weight: 600; }
+.mono { font-family: var(--mono); font-size: 0.86em; }
+
+header.top { padding-block: 30px 18px; border-bottom: 2px solid var(--ink); display: grid; gap: 10px; }
+.eyebrow { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; font-size: 0.92rem; color: var(--accent); }
+.lede { font-size: 1.02rem; color: var(--muted); max-width: 78ch; }
+.status { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.84rem; color: var(--muted); }
+.status b { color: var(--ink); }
+
+section { display: grid; gap: 12px; }
+section > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+section > header p { color: var(--muted); font-size: 0.88rem; }
+
+/* Panel + columns */
+.panel-layout { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 860px) { .panel-layout { grid-template-columns: minmax(0, 1fr); } }
+figure.panel { margin: 0; }
+@media (max-width: 860px) { figure.panel { max-width: 380px; width: 100%; margin-inline: auto; } }
+figure.panel svg { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+figure.panel figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; min-width: 0; }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; display: grid; gap: 5px; align-content: start; min-width: 0; }
+.col h3 { display: flex; align-items: baseline; gap: 8px; }
+.col h3 .n { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+.col dl { margin: 0; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 3px 8px; font-size: 0.84rem; }
+.col dt { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; color: var(--muted); font-size: 0.78rem; padding-top: 1px; }
+.col dd { margin: 0; min-width: 0; }
+
+/* LED chips */
+.led { width: 10px; height: 10px; border-radius: 50%; display: inline-block; vertical-align: -1px; margin-right: 3px; }
+.led.g { background: var(--led-g); } .led.y { background: var(--led-y); } .led.r { background: var(--led-r); }
+.led.o { background: transparent; border: 1.5px solid var(--led-off); }
+.led.gy { background: linear-gradient(90deg, var(--led-g) 50%, var(--led-y) 50%); }
+.led.ry { background: linear-gradient(90deg, var(--led-r) 50%, var(--led-y) 50%); }
+.led.rg { background: linear-gradient(90deg, var(--led-r) 50%, var(--led-g) 50%); }
+.led.sweep { background: linear-gradient(90deg, var(--led-g) 33%, var(--led-y) 33% 66%, var(--led-r) 66%); width: 18px; border-radius: 5px; }
+
+/* Tables */
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; background: var(--card); border: 1px solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 6px 9px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: 600; background: var(--zone); }
+tr:last-child td { border-bottom: 0; }
+td.k { white-space: nowrap; font-weight: 600; }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; min-width: 0; font-size: 0.86rem; }
+.card ul, .card ol { margin: 0; padding-left: 1.15em; display: grid; gap: 3px; }
+.patch { font-family: var(--mono); font-size: 0.8rem; display: grid; gap: 2px; }
+.patch span::before { content: "→ "; color: var(--accent); }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 0.88rem; }
+.steps li::before { content: counter(s); width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--paper); font-family: var(--display); font-weight: 700; display: grid; place-items: center; font-size: 0.86rem; }
+
+.keyrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--card); }
+.keyrow div { padding: 6px 4px; text-align: center; border-right: 1px solid var(--line); font-size: 0.82rem; }
+.keyrow div:last-child { border-right: 0; }
+.keyrow .in { font-family: var(--mono); color: var(--muted); font-size: 0.74rem; display: block; }
+.keyrow .ch { font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+
+/* Gesture illustrations: small cut-outs of the Steps panel */
+.gestures { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.gesture { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 8px; display: grid; gap: 6px; align-content: start; min-width: 0; font-size: 0.84rem; }
+.gesture.wide { grid-column: span 2; }
+@media (max-width: 560px) { .gesture.wide { grid-column: auto; } }
+.gesture svg { width: 100%; height: auto; display: block; border-radius: 5px; }
+.gesture h3 { font-size: 1rem; }
+.gesture h3 small { font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: 0.82rem; margin-left: 4px; }
+.ill .bg { fill: #1a2130; }
+.ill .slot { fill: #07090c; }
+.ill .cap { fill: #d9dde2; stroke: #6b7480; stroke-width: 0.35; }
+.ill .knob { fill: url(#kn); }
+.ill .ptr { stroke: #f3f3f3; stroke-width: 0.9; stroke-linecap: round; }
+.ill .t { font-family: var(--display); fill: #f1f3f6; font-weight: 600; font-size: 3.6px; text-anchor: middle; }
+.ill .s { font-family: var(--body); fill: #b4bfcc; font-size: 2.9px; text-anchor: middle; }
+.ill .hl { font-family: var(--display); fill: #8fc0ff; font-weight: 700; font-size: 3.4px; text-anchor: middle; }
+.ill .hold { fill: none; stroke: #ffffff; stroke-width: 0.6; stroke-dasharray: 1.4 1; opacity: 0.85; }
+.ill .arc { fill: none; stroke: #8fc0ff; stroke-width: 1.1; stroke-linecap: round; }
+.ill .go { fill: none; stroke: #8fc0ff; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.ill .head { fill: #8fc0ff; }
+.ill .axis { stroke: #6f7b8b; stroke-width: 0.4; }
+.ill .jack { fill: url(#nut); stroke: #5c6570; stroke-width: 0.25; }
+.ill .hole { fill: #05070a; }
+.ill .dash { stroke: #e8b419; stroke-width: 0.6; stroke-dasharray: 1.2 0.9; fill: none; }
+@media print { .gestures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; } .gesture { padding: 4px; gap: 3px; break-inside: avoid; } }
+
+.note { border-left: 3px solid var(--accent); padding: 7px 12px; background: var(--card); font-size: 0.84rem; }
+footer { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.76rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Print: two A4 pages */
+@page { size: A4; margin: 9mm; }
+@media print {
+  :root { --paper: #fff; --card: #fff; }
+  body { font-size: 8.4pt; padding: 0; background: #fff; }
+  .wrap { gap: 9px; max-width: none; }
+  header.top { padding-block: 0 6px; gap: 4px; }
+  h1 { font-size: 24pt; } h2 { font-size: 13pt; } h3 { font-size: 9.5pt; }
+  .lede { font-size: 8.8pt; }
+  .panel-layout { grid-template-columns: 62mm minmax(0, 1fr); gap: 7mm; }
+  figure.panel svg { box-shadow: none; }
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .col, .card { padding: 5px 7px; gap: 3px; break-inside: avoid; }
+  .col dl { font-size: 7.8pt; grid-template-columns: 11mm minmax(0, 1fr); }
+  table { font-size: 7.8pt; } th, td { padding: 3px 6px; }
+  .card { font-size: 8pt; }
+  .grid2 { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .pagebreak { break-before: page; }
+  section { gap: 5px; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Alternative firmware for the Behringer Steps / Mutable Instruments Stages · VCV Rack plugin</div>
+  <h1>Superstage</h1>
+  <p class="lede">A JP-8000 supersaw voice on the Stages panel: seven detuned saws per note, chords of up to three notes, the JP's filter, envelope and Super Chorus, plus a scale mode that turns one bass line into a chord progression.</p>
+  <div class="status">
+    <span><b>Full build:</b> hold buttons 2 + 5 at power-on to switch to stock Stages and back</span>
+    <span><b>Pitch:</b> 0 V = C2</span>
+    <span><b>Download:</b> <a href="https://github.com/13i313/superstage/releases/latest">github.com/13i313/superstage</a></span>
+  </div>
+</header>
+
+<!-- ================= PANEL ================= -->
+<section id="panel">
+  <header><h2>The panel</h2><p>Every control by column. Knobs on top, buttons, sliders, then CV in, gate in and outputs.</p></header>
+  <div class="panel-layout">
+    <figure class="panel">
+      <svg viewBox="0 0 71.12 128.5" role="img" aria-label="Behringer Steps panel with Superstage labels">
+        <defs>
+          <radialGradient id="kn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3b3f45"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>
+          <radialGradient id="nut" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e3e7ec"/><stop offset="1" stop-color="#8d96a1"/></radialGradient>
+          <radialGradient id="glowG"><stop offset="0" stop-color="#b9ffbf"/><stop offset="0.45" stop-color="#36c552"/><stop offset="1" stop-color="#1c5e2a"/></radialGradient>
+          <radialGradient id="glowY"><stop offset="0" stop-color="#fff2b0"/><stop offset="0.45" stop-color="#f1b81c"/><stop offset="1" stop-color="#7a5a08"/></radialGradient>
+          <radialGradient id="glowR"><stop offset="0" stop-color="#ffc0b5"/><stop offset="0.45" stop-color="#ec3b29"/><stop offset="1" stop-color="#6e1a12"/></radialGradient>
+          <radialGradient id="glowO"><stop offset="0" stop-color="#5b6470"/><stop offset="1" stop-color="#262c35"/></radialGradient>
+        </defs>
+        <rect width="71.12" height="128.5" fill="#1a2130"/>
+        <!-- circuit traces, as printed on the Steps -->
+        <g stroke="#2a3549" stroke-width="0.35" fill="none">
+          <path d="M2 8 H10 L12 6 H24"/><path d="M47 6 H60 L62 8 H69"/>
+          <path d="M3 40 V60 L5 62"/><path d="M68 40 V60 L66 62"/>
+          <path d="M2 72 H18 L20 74 H51 L53 72 H69"/>
+          <path d="M4 119 H20 L22 121 H40"/><path d="M50 121 H67"/>
+        </g>
+        <g fill="#2b3446"><circle cx="7.5" cy="3" r="1.4"/><circle cx="63.6" cy="3" r="1.4"/><circle cx="7.5" cy="125.5" r="1.4"/><circle cx="63.6" cy="125.5" r="1.4"/></g>
+        <g stroke="#2a3446" stroke-width="0.25">
+          <line x1="13.208" y1="9.5" x2="13.208" y2="69.5"/><line x1="24.384" y1="9.5" x2="24.384" y2="69.5"/><line x1="35.56" y1="9.5" x2="35.56" y2="69.5"/>
+          <line x1="46.736" y1="9.5" x2="46.736" y2="69.5"/><line x1="57.912" y1="9.5" x2="57.912" y2="69.5"/>
+        </g>
+
+        <!-- knobs -->
+        <g>
+          <g transform="translate(7.62 18)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(18.796 18)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(29.972 18) rotate(-95)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(41.148 18) rotate(60)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(52.324 18) rotate(140)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(63.5 18) rotate(-140)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+        </g>
+
+        <!-- buttons: lit as a typical patch (octave 0, 24 dB, saw+saw, Major, loop off, chorus Slow) -->
+        <g stroke="#0c0f14" stroke-width="0.3">
+          <circle cx="7.62" cy="29" r="3.4" fill="url(#glowO)"/>
+          <circle cx="18.796" cy="29" r="3.4" fill="url(#glowG)"/>
+          <circle cx="29.972" cy="29" r="3.4" fill="url(#glowG)"/>
+          <circle cx="41.148" cy="29" r="3.4" fill="url(#glowG)"/>
+          <circle cx="52.324" cy="29" r="3.4" fill="url(#glowO)"/>
+          <circle cx="63.5" cy="29" r="3.4" fill="url(#glowG)"/>
+        </g>
+
+        <!-- sliders -->
+        <g>
+          <g fill="#0a0c10"><rect x="7.02" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="18.196" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="29.372" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="40.548" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="51.724" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="62.9" y="39.5" width="1.2" height="26" rx="0.5"/></g>
+          <g fill="#d9dde2" stroke="#6b7480" stroke-width="0.2">
+            <rect x="5.62" y="49.5" width="4" height="3.2" rx="0.5"/><rect x="16.796" y="44" width="4" height="3.2" rx="0.5"/><rect x="27.972" y="58" width="4" height="3.2" rx="0.5"/>
+            <rect x="39.148" y="61" width="4" height="3.2" rx="0.5"/><rect x="50.324" y="53" width="4" height="3.2" rx="0.5"/><rect x="61.5" y="44.5" width="4" height="3.2" rx="0.5"/>
+          </g>
+          <g><circle cx="7.62" cy="51.1" r="0.55" fill="#ec3b29"/><circle cx="18.796" cy="45.6" r="0.55" fill="#ec3b29"/><circle cx="29.972" cy="59.6" r="0.55" fill="#4a1410"/><circle cx="41.148" cy="62.6" r="0.55" fill="#4a1410"/><circle cx="52.324" cy="54.6" r="0.55" fill="#ec3b29"/><circle cx="63.5" cy="46.1" r="0.55" fill="#4a1410"/></g>
+        </g>
+
+        <!-- jacks -->
+        <g fill="url(#nut)" stroke="#5c6570" stroke-width="0.2">
+          <circle cx="7.62" cy="81" r="2.7"/><circle cx="18.796" cy="81" r="2.7"/><circle cx="29.972" cy="81" r="2.7"/><circle cx="41.148" cy="81" r="2.7"/><circle cx="52.324" cy="81" r="2.7"/><circle cx="63.5" cy="81" r="2.7"/>
+          <circle cx="7.62" cy="94" r="2.7"/><circle cx="18.796" cy="94" r="2.7"/><circle cx="29.972" cy="94" r="2.7"/><circle cx="41.148" cy="94" r="2.7"/><circle cx="52.324" cy="94" r="2.7"/><circle cx="63.5" cy="94" r="2.7"/>
+          <circle cx="7.62" cy="107" r="2.7"/><circle cx="18.796" cy="107" r="2.7"/><circle cx="29.972" cy="107" r="2.7"/><circle cx="41.148" cy="107" r="2.7"/><circle cx="52.324" cy="107" r="2.7"/><circle cx="63.5" cy="107" r="2.7"/>
+        </g>
+        <g fill="#05070a">
+          <circle cx="7.62" cy="81" r="1.35"/><circle cx="18.796" cy="81" r="1.35"/><circle cx="29.972" cy="81" r="1.35"/><circle cx="41.148" cy="81" r="1.35"/><circle cx="52.324" cy="81" r="1.35"/><circle cx="63.5" cy="81" r="1.35"/>
+          <circle cx="7.62" cy="94" r="1.35"/><circle cx="18.796" cy="94" r="1.35"/><circle cx="29.972" cy="94" r="1.35"/><circle cx="41.148" cy="94" r="1.35"/><circle cx="52.324" cy="94" r="1.35"/><circle cx="63.5" cy="94" r="1.35"/>
+          <circle cx="7.62" cy="107" r="1.35"/><circle cx="18.796" cy="107" r="1.35"/><circle cx="29.972" cy="107" r="1.35"/><circle cx="41.148" cy="107" r="1.35"/><circle cx="52.324" cy="107" r="1.35"/><circle cx="63.5" cy="107" r="1.35"/>
+        </g>
+        <!-- output plate -->
+        <rect x="2.4" y="102.6" width="66.32" height="13.6" rx="1.2" fill="none" stroke="#7d8896" stroke-width="0.3"/>
+
+        <!-- print -->
+        <g font-family="Barlow Condensed, Arial Narrow, sans-serif" text-anchor="middle" fill="#f1f3f6" font-weight="600">
+          <text x="35.56" y="6.4" font-size="3.6" letter-spacing="0.35">SUPERSTAGE</text>
+          <g font-size="1.95"><text x="7.62" y="12.6">TUNE</text><text x="18.796" y="12.6">ENV ±</text><text x="29.972" y="12.6">CHORD</text><text x="41.148" y="12.6">MIX</text><text x="52.324" y="12.6">SUSTAIN</text><text x="63.5" y="12.6">HI-PASS</text></g>
+          <g font-size="1.85"><text x="7.62" y="35.1">OCTAVE</text><text x="18.796" y="35.1">24/12 dB</text><text x="29.972" y="35.1">WAVE</text><text x="41.148" y="35.1">VOICING</text><text x="52.324" y="35.1">LOOP</text><text x="63.5" y="35.1">CHORUS</text></g>
+          <g font-size="1.95"><text x="7.62" y="68.6">DETUNE</text><text x="18.796" y="68.6">CUTOFF</text><text x="29.972" y="68.6">RESO</text><text x="41.148" y="68.6">ATTACK</text><text x="52.324" y="68.6">DEC/REL</text><text x="63.5" y="68.6">VOLUME</text></g>
+          <g font-size="1.75"><text x="7.62" y="86.7">V/OCT</text><text x="18.796" y="86.7">CUTOFF</text><text x="29.972" y="86.7">DETUNE</text><text x="41.148" y="86.7">ATTACK</text><text x="52.324" y="86.7">DEC/REL</text><text x="63.5" y="86.7">VCA</text></g>
+          <g font-size="1.75"><text x="7.62" y="99.7">GATE</text><text x="18.796" y="99.7">ACCENT</text><text x="29.972" y="99.7">PUMP</text><text x="41.148" y="99.7">INVERT</text><text x="52.324" y="99.7">HOLD</text><text x="63.5" y="99.7">LEGATO</text></g>
+          <g font-size="1.75"><text x="7.62" y="112.7">MONO</text><text x="18.796" y="112.7">PITCH</text><text x="29.972" y="112.7">EOE</text><text x="41.148" y="112.7">ENV</text><text x="52.324" y="112.7">LEFT</text><text x="63.5" y="112.7">RIGHT</text></g>
+        </g>
+        <g font-family="IBM Plex Sans, Helvetica, sans-serif" text-anchor="middle" fill="#b4bfcc" font-size="1.55">
+          <text x="7.62" y="37.3">hold: scale</text><text x="29.972" y="37.3">hold: raw</text><text x="63.5" y="37.3">hold: reverb</text>
+          <g font-size="1.35" fill="#a8b3c2" font-weight="600" text-anchor="start"><text x="2.4" y="76.6">CV IN</text><text x="2.4" y="89.6">GATE IN</text><text x="2.4" y="102.0">OUT</text></g>
+          <text x="35.56" y="122.4" font-size="1.45" fill="#6f7b8b">hold a button + move its slider: that column's CV amount</text>
+        </g>
+      </svg>
+      <figcaption>Drawn on the Behringer Steps layout. Buttons are lit for a typical patch: octave 0, 24 dB, saw+saw, Major chord, loop off, chorus Slow.</figcaption>
+    </figure>
+
+    <div class="cols">
+      <div class="col"><h3><span class="n">1</span>Pitch</h3><dl>
+        <dt>Knob</dt><dd><b>Tune</b> ±12 semitones, stepped. LED 1 flashes <span class="led g"></span>on C, <span class="led y"></span>on F / G. In scale mode it moves by scale degree.</dd>
+        <dt>Button</dt><dd><b>Octave</b>: tap cycles 0 → +1 → +2 → −2 → −1 → 0. Hold: <b>scale mode</b>.</dd>
+        <dt>Slider</dt><dd><b>Detune</b>, on the JP-8080's own curve.</dd>
+        <dt>CV</dt><dd><b>V/oct</b>, 0 V = C2.</dd>
+        <dt>Gate</dt><dd><b>Gate</b>: plays the envelope. Unpatched, the voice drones.</dd>
+        <dt>Out</dt><dd><b>Mono</b>: L+R; with the chorus on, the left channel.</dd>
+      </dl></div>
+      <div class="col"><h3><span class="n">2</span>Filter</h3><dl>
+        <dt>Knob</dt><dd><b>Env amount</b>: centre none, right opens, left closes.</dd>
+        <dt>Button</dt><dd><b>24 / 12 dB</b> low-pass.</dd>
+        <dt>Slider</dt><dd><b>Cutoff</b>.</dd>
+        <dt>CV</dt><dd>Cutoff, adds to the slider.</dd>
+        <dt>Gate</dt><dd><b>Accent</b>: that note gets +35 % filter env and +3 dB.</dd>
+        <dt>Out</dt><dd><b>Pitch</b>: the root's V/oct after tune, octave and glide.</dd>
+      </dl></div>
+      <div class="col"><h3><span class="n">3</span>Chord and wave</h3><dl>
+        <dt>Knob</dt><dd><b>Chord</b>: Mono, Major, Minor, Dim, 5th, m2 + tritone, chromatic cluster.</dd>
+        <dt>Button</dt><dd><b>Wave</b>: saw+saw → saw+square → square+square. Hold: raw (aliasing) saws.</dd>
+        <dt>Slider</dt><dd><b>Resonance</b>.</dd>
+        <dt>CV</dt><dd><b>Detune</b>, adds to slider 1.</dd>
+        <dt>Gate</dt><dd><b>Pump</b>: a kick trigger ducks the envelope; it swells back in tempo with the kicks.</dd>
+        <dt>Out</dt><dd><b>End of envelope</b>: 5 V, 5 ms.</dd>
+      </dl></div>
+      <div class="col"><h3><span class="n">4</span>Attack and voicing</h3><dl>
+        <dt>Knob</dt><dd><b>Mix</b>: side saws 0.02× to 1.22× the centre saw (JP curve).</dd>
+        <dt>Button</dt><dd><b>Voicing</b>: root → 1st inv → 2nd inv → open.</dd>
+        <dt>Slider</dt><dd><b>Attack</b>.</dd>
+        <dt>CV</dt><dd>Attack, adds to the slider.</dd>
+        <dt>Gate</dt><dd><b>Invert</b>: each trigger steps the voicing.</dd>
+        <dt>Out</dt><dd><b>Envelope</b>, 0 to 8 V.</dd>
+      </dl></div>
+      <div class="col"><h3><span class="n">5</span>Decay</h3><dl>
+        <dt>Knob</dt><dd><b>Sustain</b>.</dd>
+        <dt>Button</dt><dd><b>Loop</b>: the envelope repeats, an LFO set by attack and decay.</dd>
+        <dt>Slider</dt><dd><b>Decay / release</b>.</dd>
+        <dt>CV</dt><dd>Decay, adds to the slider.</dd>
+        <dt>Gate</dt><dd><b>Pitch hold</b>: V/oct is sampled 1 ms after each trigger.</dd>
+        <dt>Out</dt><dd><b>Left</b>.</dd>
+      </dl></div>
+      <div class="col"><h3><span class="n">6</span>Output and effects</h3><dl>
+        <dt>Knob</dt><dd><b>High-pass</b>: off fully left, then 20 Hz to 2 kHz.</dd>
+        <dt>Button</dt><dd><b>Chorus</b>: off → Slow → Mid → Fast → Clear. Hold: <b>reverb</b>.</dd>
+        <dt>Slider</dt><dd><b>Volume</b>.</dd>
+        <dt>CV</dt><dd><b>VCA</b>: adds to the volume; slider down + 8 V = full.</dd>
+        <dt>Gate</dt><dd><b>Legato</b>: glide, and no retrigger while high.</dd>
+        <dt>Out</dt><dd><b>Right</b>.</dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUTTONS ================= -->
+<section id="buttons">
+  <header><h2>Taps, holds and combinations</h2><p>All buttons act when you let go. A hold is about 0.8 s; the dashed ring marks a held button.</p></header>
+  <div class="gestures">
+
+    <div class="gesture wide">
+      <svg class="ill" viewBox="0 0 128 36" role="img" aria-label="Hold a button, move its slider: the CV amount; afterwards the slider takes over again where it passes its old setting">
+        <rect class="bg" width="128" height="36" rx="2"/>
+        <circle cx="14" cy="8.2" r="4.4" fill="url(#glowG)"/><circle class="hold" cx="14" cy="8.2" r="6.1"/>
+        <rect class="slot" x="13.4" y="15" width="1.2" height="19" rx="0.5"/>
+        <rect class="cap" x="12" y="22.5" width="4" height="3" rx="0.5"/><circle cx="14" cy="24" r="0.6" fill="#ec3b29"/>
+        <path class="go" d="M20.5 30 V17.5"/><path class="head" d="M18.6 18.6 L20.5 15.4 L22.4 18.6Z"/><path class="head" d="M18.6 28.9 L20.5 32.1 L22.4 28.9Z"/>
+        <text class="hl" x="30" y="9.4">HOLD</text><text class="hl" x="30" y="25.4">MOVE</text>
+        <circle class="jack" cx="45" cy="18" r="3.6"/><circle class="hole" cx="45" cy="18" r="1.8"/>
+        <text class="s" x="45" y="27.5">CV jack</text>
+        <path class="go" d="M50 18 H55"/><path class="head" d="M55 16 L58 18 L55 20Z"/>
+        <defs><linearGradient id="amt" x1="0" x2="1"><stop offset="0" stop-color="#1d2b3c"/><stop offset="1" stop-color="#8fc0ff"/></linearGradient></defs>
+        <rect x="60" y="15.5" width="24" height="5" rx="1" fill="#2a3446"/><rect x="60" y="15.5" width="15" height="5" rx="1" fill="url(#amt)"/>
+        <text class="t" x="72" y="11.5">CV AMOUNT</text>
+        <text class="s" x="61" y="25.5">off</text><text class="s" x="83" y="25.5">full</text>
+        <text class="s" x="72" y="31.5">slider LED: brighter = more</text>
+        <line class="axis" x1="92" y1="4" x2="92" y2="32"/>
+        <text class="s" x="104" y="5">afterwards</text>
+        <rect class="slot" x="103.4" y="8" width="1.2" height="25" rx="0.5"/>
+        <line class="dash" x1="99" y1="14" x2="112" y2="14"/>
+        <rect class="cap" x="102" y="25" width="4" height="3" rx="0.5"/>
+        <path class="go" d="M99 24 V15.5"/><path class="head" d="M97.1 16.6 L99 13.4 L100.9 16.6Z"/>
+        <text class="s" x="119" y="13">old setting</text><text class="s" x="119" y="18">takes over</text><text class="s" x="119" y="21.5">when passed</text>
+      </svg>
+      <h3>Hold 2–6 + its slider <small>CV amount for that column's jack</small></h3>
+      <p>Hold a button and move the slider in the same column (on buttons 3 and 6, start within 0.8 s): bottom = that CV jack off, top = full. The button's own action is skipped. The slider's normal setting stays where it was until the slider passes back through it. A jack set below full flips its slider LED briefly every 2 s.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Hold button 6: room after 0.8 s, hall after 1.6 s">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <circle cx="10" cy="14" r="4.8" fill="url(#glowG)"/><circle class="hold" cx="10" cy="14" r="6.8"/>
+        <path class="arc" d="M10 7.2 A6.8 6.8 0 1 1 3.3 12.8"/>
+        <text class="s" x="10" y="27">button 6</text>
+        <rect x="22" y="12" width="14" height="4" fill="#3a4350"/><rect x="36" y="12" width="14" height="4" fill="#3d6ea8"/><rect x="50" y="12" width="11" height="4" fill="#8fc0ff"/>
+        <text class="s" x="29" y="9.5">tap: chorus</text><text class="t" x="43" y="9.6">ROOM</text><text class="t" x="55.5" y="9.6">HALL</text>
+        <text class="s" x="22.6" y="21">0</text><text class="s" x="36" y="21">0.8 s</text><text class="s" x="50" y="21">1.6 s</text>
+        <text class="s" x="42" y="30">hold again: reverb off</text>
+      </svg>
+      <h3>Hold 6 <small>reverb</small></h3>
+      <p>Let go after 0.8 s: room. Keep holding to 1.6 s: hall. A hold while it's on turns it off.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Play D, hold button 1: LED 1 flickers, the key is D">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <circle class="jack" cx="8" cy="16" r="3.6"/><circle class="hole" cx="8" cy="16" r="1.8"/>
+        <text class="t" x="8" y="26.5">D</text><text class="s" x="8" y="30.5">playing</text>
+        <path class="go" d="M13 16 H17"/><path class="head" d="M17 14 L20 16 L17 18Z"/>
+        <circle cx="29" cy="16" r="5.4" fill="url(#glowG)"/><circle class="hold" cx="29" cy="16" r="7.6"/>
+        <path class="arc" d="M29 8.4 A7.6 7.6 0 1 1 21.6 14.4"/>
+        <text class="hl" x="29" y="5.6">0.8 s</text>
+        <g><circle cx="43" cy="12.5" r="1.4" fill="#36c552"/><circle cx="47" cy="12.5" r="1.4" fill="#3a4350"/><circle cx="51" cy="12.5" r="1.4" fill="#36c552"/><circle cx="55" cy="12.5" r="1.4" fill="#3a4350"/><circle cx="59" cy="12.5" r="1.4" fill="#36c552"/></g>
+        <text class="s" x="51" y="18.5">1 s flicker</text>
+        <rect x="45" y="22" width="4" height="3" fill="#36c552"/><rect x="49" y="22" width="4" height="3" fill="#f1b81c"/><rect x="53" y="22" width="4" height="3" fill="#ec3b29"/>
+        <text class="s" x="51" y="30">sweep every 2 s</text>
+      </svg>
+      <h3>Hold 1 <small>scale mode</small></h3>
+      <p>The note playing becomes the key; the chord knob picks major, minor or harmonic minor. LED 1 flickers on, goes dark 1 s when you hold again to leave.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Tune knob in scale mode steps through the chords of D minor">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <circle class="knob" cx="32" cy="19.5" r="6.5"/><line class="ptr" x1="32" y1="17.6" x2="32" y2="13.8"/>
+        <text class="t" x="23.2" y="29.8">Am</text><text class="t" x="18.6" y="20.7">B♭</text><text class="t" x="23.2" y="12.2">C</text>
+        <text class="hl" x="32" y="8.4">Dm</text>
+        <text class="t" x="40.8" y="12.2">E°</text><text class="t" x="45.4" y="20.7">F</text><text class="t" x="40.8" y="29.8">Gm</text>
+        <text class="s" x="32" y="34.2">D minor locked</text>
+      </svg>
+      <h3>Tune in scale mode <small>moves by chord</small></h3>
+      <p>Each step moves the progression one scale degree, so every position stays in key. Where the knob sat when you locked is the root.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Turning tune: LED 1 flashes green on C">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <circle class="knob" cx="18" cy="16" r="6.5"/><line class="ptr" x1="18" y1="14.1" x2="18" y2="10.3"/>
+        <path class="go" d="M9.5 9 A10.5 10.5 0 0 1 26.5 9"/><path class="head" d="M25.1 7.4 L28 8.6 L26.4 11.1Z"/>
+        <text class="s" x="18" y="29">turn tune</text>
+        <path class="go" d="M28 16 H35"/><path class="head" d="M35 14 L38 16 L35 18Z"/>
+        <circle cx="47" cy="16" r="5" fill="url(#glowG)"/>
+        <text class="s" x="47" y="27">green: C</text><text class="s" x="47" y="31">yellow: F, G</text>
+      </svg>
+      <h3>Find C <small>LED 1 after a tune step</small></h3>
+      <p>For 0.6 s after each step: green on C, yellow on F or G, red elsewhere. In scale mode: green on the root chord, yellow on the 4th and 5th.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Tap button 1: octave 0, +1, +2, -2, -1 and round to 0">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <text class="s" x="32" y="6">tap button 1</text>
+        <circle cx="8" cy="15" r="3.6" fill="url(#glowO)"/><circle cx="20" cy="15" r="3.6" fill="url(#glowG)"/><circle cx="32" cy="15" r="3.6" fill="url(#glowY)"/>
+        <circle cx="44" cy="15" r="3.6" fill="url(#glowR)"/><circle class="hold" cx="44" cy="15" r="5"/><circle cx="56" cy="15" r="3.6" fill="url(#glowR)"/>
+        <g class="head"><path d="M12.6 13.6 L15.2 15 L12.6 16.4Z"/><path d="M24.6 13.6 L27.2 15 L24.6 16.4Z"/><path d="M36.6 13.6 L39.2 15 L36.6 16.4Z"/><path d="M49.6 13.6 L52.2 15 L49.6 16.4Z"/></g>
+        <g class="t"><text x="8" y="24.5">0</text><text x="20" y="24.5">+1</text><text x="32" y="24.5">+2</text><text x="44" y="24.5">−2</text><text x="56" y="24.5">−1</text></g>
+        <path class="go" d="M56 27 Q32 35 9.5 27.6"/><path class="head" d="M10.8 25.9 L7.6 27 L10.4 29.2Z"/>
+      </svg>
+      <h3>Tap 1 <small>octave</small></h3>
+      <p>Each tap steps 0 → +1 → +2 → −2 (blinking) → −1 and round to 0 again. Every tap counts, however quick.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Hold button 3: raw saws, LED 3 gaps once a second">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <circle cx="14" cy="16" r="5.4" fill="url(#glowG)"/><circle class="hold" cx="14" cy="16" r="7.6"/>
+        <path class="arc" d="M14 8.4 A7.6 7.6 0 1 1 6.6 14.4"/>
+        <text class="hl" x="14" y="5.6">0.8 s</text>
+        <text class="s" x="14" y="30">button 3</text>
+        <text class="s" x="44" y="9.5">raw saws on</text>
+        <rect x="28" y="13.5" width="32" height="5" rx="1" fill="#36c552"/>
+        <g fill="#1a2130"><rect x="34" y="13" width="1.4" height="6"/><rect x="44" y="13" width="1.4" height="6"/><rect x="54" y="13" width="1.4" height="6"/></g>
+        <text class="s" x="44" y="25">LED 3: gap once a second</text>
+      </svg>
+      <h3>Hold 3 <small>raw saws</small></h3>
+      <p>Anti-aliasing off for a grittier sound. Clean saws are the closer JP-8000 match.</p>
+    </div>
+
+    <div class="gesture">
+      <svg class="ill" viewBox="0 0 64 36" role="img" aria-label="Power on while holding buttons 2 and 5">
+        <rect class="bg" width="64" height="36" rx="2"/>
+        <path class="go" d="M5.4 12.4 A4.4 4.4 0 1 0 10.6 12.4"/><path class="go" d="M8 10 V15.6"/>
+        <circle cx="20" cy="15" r="2.9" fill="url(#glowO)"/><circle cx="28" cy="15" r="2.9" fill="url(#glowG)"/><circle cx="36" cy="15" r="2.9" fill="url(#glowO)"/>
+        <circle cx="44" cy="15" r="2.9" fill="url(#glowO)"/><circle cx="52" cy="15" r="2.9" fill="url(#glowG)"/><circle cx="60" cy="15" r="2.9" fill="url(#glowO)"/>
+        <circle class="hold" cx="28" cy="15" r="4.4"/><circle class="hold" cx="52" cy="15" r="4.4"/>
+        <g class="s"><text x="20" y="23">1</text><text x="28" y="23">2</text><text x="36" y="23">3</text><text x="44" y="23">4</text><text x="52" y="23">5</text><text x="60" y="23">6</text></g>
+        <text class="s" x="36" y="31">hold while powering on</text>
+      </svg>
+      <h3>Power on + 2 and 5 <small>enter / leave</small></h3>
+      <p>Full build only: switches between Superstage and stock Stages; remembered. Button 6 at power-on is the audio bootloader.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="pagebreak"></div>
+
+<section id="scale">
+  <header><h2>Scale mode</h2><p>One V/oct line plays a chord progression in a key.</p></header>
+  <div class="grid2">
+    <div class="card">
+      <ol class="steps">
+        <li><span>Set the chord knob: <b>Major</b> (major key), <b>Minor</b> (natural minor) or <b>Dim</b> (harmonic minor).</span></li>
+        <li><span>Play the key's root note: drone it, or hold it on V/oct.</span></li>
+        <li><span>Hold button 1 (octave) until LED 1 flickers for a second. The key is locked to that note.</span></li>
+        <li><span>Play a line into V/oct. Each note snaps down into the key and plays its own chord.</span></li>
+      </ol>
+      <p style="color:var(--muted)">The tune knob now moves the chords by scale degree (7 steps = an octave) and can't leave the key. To change key: hold 1 (LED 1 goes dark), play the new root, hold 1 again. Mono, 5th and the clusters keep their shape and just snap the root into the key.</p>
+    </div>
+    <div class="card">
+      <h3>Example: drone on D, Minor</h3>
+      <div class="keyrow">
+        <div><span class="in">D</span><span class="ch">Dm</span></div><div><span class="in">E</span><span class="ch">E°</span></div><div><span class="in">F</span><span class="ch">F</span></div><div><span class="in">G</span><span class="ch">Gm</span></div><div><span class="in">A</span><span class="ch">Am</span></div><div><span class="in">B♭</span><span class="ch">B♭</span></div><div><span class="in">C</span><span class="ch">C</span></div>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Chord knob</th><th>Degrees 1–7</th></tr>
+        <tr><td class="k">Major</td><td>I ii iii IV V vi vii°</td></tr>
+        <tr><td class="k">Minor</td><td>i ii° III iv v VI VII</td></tr>
+        <tr><td class="k">Dim</td><td>i ii° III+ iv <b>V</b> VI vii° (harmonic minor)</td></tr>
+      </table></div>
+      <p style="color:var(--muted)">° and + chords play root, third and octave: their tritone beats harshly across 7 detuned saws. Off-key notes snap to the scale note below.</p>
+    </div>
+  </div>
+</section>
+
+<section id="leds">
+  <header><h2>Lights</h2><p><span class="led g"></span>green <span class="led y"></span>yellow <span class="led r"></span>red <span class="led o"></span>off · split chips alternate</p></header>
+  <div class="tw"><table>
+    <tr><th>LED</th><th>Shows</th><th>Brief flashes</th></tr>
+    <tr><td class="k">1 Octave</td><td><span class="led o"></span>0 <span class="led g"></span>+1 <span class="led y"></span>+2 <span class="led r"></span>−1, blinking −2</td><td>Scale mode on: 1 s flicker; off: 1 s dark. 0.6 s after a tune step: <span class="led g"></span>on C (scale mode: the root chord) <span class="led y"></span>F / G (4th / 5th) <span class="led r"></span>elsewhere</td></tr>
+    <tr><td class="k">2 Filter</td><td><span class="led g"></span>24 dB <span class="led y"></span>12 dB</td><td></td></tr>
+    <tr><td class="k">3 Wave</td><td><span class="led g"></span>saw+saw <span class="led y"></span>saw+square <span class="led r"></span>square+square</td><td>Gap once a second: raw saws</td></tr>
+    <tr><td class="k">4 Chord</td><td><span class="led o"></span>Mono <span class="led g"></span>Major <span class="led r"></span>Minor <span class="led y"></span>Dim <span class="led gy"></span>5th <span class="led ry"></span>m2 + tritone <span class="led rg"></span>chromatic</td><td>1–4 yellow blinks after a tap: the voicing. Scale mode: the playing chord's colour plus a <span class="led sweep"></span> sweep every 2 s</td></tr>
+    <tr><td class="k">5 Loop</td><td><span class="led g"></span>on</td><td></td></tr>
+    <tr><td class="k">6 Chorus</td><td><span class="led o"></span>off <span class="led g"></span>Slow <span class="led y"></span>Mid <span class="led r"></span>Fast <span class="led gy"></span>Clear</td><td>Reverb: 1 red flash a second = room, 2 = hall (yellow on Fast). After a change: 1 slow flash room, 2 hall, dark off</td></tr>
+    <tr><td class="k">Sliders 1–6</td><td>1 gate · 2 filter env moving · 3 accented note · 4 attack or pump · 5 decay / release · 6 high-pass on</td><td>While setting a CV amount: brightness = amount. Below full: a quick flip every 2 s</td></tr>
+  </table></div>
+</section>
+
+<section id="start">
+  <header><h2>Quick start</h2><p>Use outputs 5 + 6 in stereo for the full chorus width.</p></header>
+  <div class="grid3">
+    <div class="card"><h3>Supersaw lead</h3><div class="patch"><span>sequencer V/oct to CV 1</span><span>gate to gate 1</span><span>out 5 + 6 to the mixer</span></div><p>Detune half, mix up, chorus Mid.</p></div>
+    <div class="card"><h3>Pluck</h3><div class="patch"><span>same patch</span></div><p>Sustain 0, decay low, cutoff low, env knob right, 24 dB. Gate 2 for accents.</p></div>
+    <div class="card"><h3>Chord progression</h3><div class="patch"><span>bass line V/oct to CV 1</span><span>clock to gate 5 (pitch hold)</span></div><p>Chord knob Minor, drone the root, hold button 1.</p></div>
+    <div class="card"><h3>Trance pump</h3><div class="patch"><span>kick trigger to gate 3</span></div><p>It swells back over 3/4 of the kick spacing, so it follows the tempo by itself.</p></div>
+    <div class="card"><h3>Extra VCA</h3><div class="patch"><span>envelope or LFO to CV 6</span></div><p>Volume slider down; 8 V opens it fully.</p></div>
+    <div class="card"><h3>Moving inversions</h3><div class="patch"><span>trigger track to gate 4</span></div><p>Each pulse steps root → 1st → 2nd → open.</p></div>
+  </div>
+</section>
+
+<section id="ref">
+  <header><h2>Reference</h2></header>
+  <div class="grid3">
+    <div class="card"><h3>Pitch and CV</h3><ul>
+      <li>0 V = C2. With the octave button, C0 to C4 at 0 V</li>
+      <li>CV inputs add to their slider; 8 V sweeps its full range</li>
+      <li>Each CV jack scaled by its CV amount (hold button + slider)</li>
+    </ul></div>
+    <div class="card"><h3>Sound</h3><ul>
+      <li>7 saws per note, up to 21; JP-8080 detune and mix curves</li>
+      <li>JP-8000-measured filter, envelope and Super Chorus</li>
+      <li>Lo-fi plate reverb, room or hall</li>
+      <li>Out: about 5–6 V peak with the chorus on, soft-limited above ±4 V</li>
+    </ul></div>
+    <div class="card"><h3>Kept at power-off</h3><ul>
+      <li><b>Saved:</b> octave, filter slope, wave, chorus (Clear comes back as Slow), CV amounts</li>
+      <li><b>Reset:</b> voicing, loop, scale mode, raw saws, reverb</li>
+      <li>Rack saves everything with the patch</li>
+    </ul></div>
+  </div>
+  <p class="note">CPU: if the processor runs short of time (very high chords with square waves and hall reverb), Superstage drops some detuned saws, keeping the level, and as a last step fades out the reverb, instead of crackling.</p>
+</section>
+
+<footer>Superstage is an unofficial alternative firmware and VCV Rack plugin. Behringer, Steps, Mutable Instruments, Stages, Roland and JP-8000 name the hardware it runs on and is modelled after. Values match release v2026.12.01. Source and downloads: <a href="https://github.com/13i313/superstage">github.com/13i313/superstage</a>.</footer>
+</div>
+
+</body></html>

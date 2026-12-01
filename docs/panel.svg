@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.12 128.5" width="426" height="770" role="img" aria-label="Behringer Steps panel with Superstage labels">
+        <defs>
+          <radialGradient id="kn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3b3f45"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient>
+          <radialGradient id="nut" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e3e7ec"/><stop offset="1" stop-color="#8d96a1"/></radialGradient>
+          <radialGradient id="glowG"><stop offset="0" stop-color="#b9ffbf"/><stop offset="0.45" stop-color="#36c552"/><stop offset="1" stop-color="#1c5e2a"/></radialGradient>
+          <radialGradient id="glowY"><stop offset="0" stop-color="#fff2b0"/><stop offset="0.45" stop-color="#f1b81c"/><stop offset="1" stop-color="#7a5a08"/></radialGradient>
+          <radialGradient id="glowR"><stop offset="0" stop-color="#ffc0b5"/><stop offset="0.45" stop-color="#ec3b29"/><stop offset="1" stop-color="#6e1a12"/></radialGradient>
+          <radialGradient id="glowO"><stop offset="0" stop-color="#5b6470"/><stop offset="1" stop-color="#262c35"/></radialGradient>
+        </defs>
+        <rect width="71.12" height="128.5" fill="#1a2130"/>
+        <!-- circuit traces, as printed on the Steps -->
+        <g stroke="#2a3549" stroke-width="0.35" fill="none">
+          <path d="M2 8 H10 L12 6 H24"/><path d="M47 6 H60 L62 8 H69"/>
+          <path d="M3 40 V60 L5 62"/><path d="M68 40 V60 L66 62"/>
+          <path d="M2 72 H18 L20 74 H51 L53 72 H69"/>
+          <path d="M4 119 H20 L22 121 H40"/><path d="M50 121 H67"/>
+        </g>
+        <g fill="#2b3446"><circle cx="7.5" cy="3" r="1.4"/><circle cx="63.6" cy="3" r="1.4"/><circle cx="7.5" cy="125.5" r="1.4"/><circle cx="63.6" cy="125.5" r="1.4"/></g>
+        <g stroke="#2a3446" stroke-width="0.25">
+          <line x1="13.208" y1="9.5" x2="13.208" y2="69.5"/><line x1="24.384" y1="9.5" x2="24.384" y2="69.5"/><line x1="35.56" y1="9.5" x2="35.56" y2="69.5"/>
+          <line x1="46.736" y1="9.5" x2="46.736" y2="69.5"/><line x1="57.912" y1="9.5" x2="57.912" y2="69.5"/>
+        </g>
+
+        <!-- knobs -->
+        <g>
+          <g transform="translate(7.62 18)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(18.796 18)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(29.972 18) rotate(-95)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(41.148 18) rotate(60)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(52.324 18) rotate(140)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+          <g transform="translate(63.5 18) rotate(-140)"><circle r="3.3" fill="url(#kn)"/><line y1="-0.8" y2="-3" stroke="#f3f3f3" stroke-width="0.45" stroke-linecap="round"/></g>
+        </g>
+
+        <!-- buttons: lit as a typical patch (octave 0, 24 dB, saw+saw, Major, loop off, chorus Slow) -->
+        <g stroke="#0c0f14" stroke-width="0.3">
+          <circle cx="7.62" cy="29" r="3.4" fill="url(#glowO)"/>
+          <circle cx="18.796" cy="29" r="3.4" fill="url(#glowG)"/>
+          <circle cx="29.972" cy="29" r="3.4" fill="url(#glowG)"/>
+          <circle cx="41.148" cy="29" r="3.4" fill="url(#glowG)"/>
+          <circle cx="52.324" cy="29" r="3.4" fill="url(#glowO)"/>
+          <circle cx="63.5" cy="29" r="3.4" fill="url(#glowG)"/>
+        </g>
+
+        <!-- sliders -->
+        <g>
+          <g fill="#0a0c10"><rect x="7.02" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="18.196" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="29.372" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="40.548" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="51.724" y="39.5" width="1.2" height="26" rx="0.5"/><rect x="62.9" y="39.5" width="1.2" height="26" rx="0.5"/></g>
+          <g fill="#d9dde2" stroke="#6b7480" stroke-width="0.2">
+            <rect x="5.62" y="49.5" width="4" height="3.2" rx="0.5"/><rect x="16.796" y="44" width="4" height="3.2" rx="0.5"/><rect x="27.972" y="58" width="4" height="3.2" rx="0.5"/>
+            <rect x="39.148" y="61" width="4" height="3.2" rx="0.5"/><rect x="50.324" y="53" width="4" height="3.2" rx="0.5"/><rect x="61.5" y="44.5" width="4" height="3.2" rx="0.5"/>
+          </g>
+          <g><circle cx="7.62" cy="51.1" r="0.55" fill="#ec3b29"/><circle cx="18.796" cy="45.6" r="0.55" fill="#ec3b29"/><circle cx="29.972" cy="59.6" r="0.55" fill="#4a1410"/><circle cx="41.148" cy="62.6" r="0.55" fill="#4a1410"/><circle cx="52.324" cy="54.6" r="0.55" fill="#ec3b29"/><circle cx="63.5" cy="46.1" r="0.55" fill="#4a1410"/></g>
+        </g>
+
+        <!-- jacks -->
+        <g fill="url(#nut)" stroke="#5c6570" stroke-width="0.2">
+          <circle cx="7.62" cy="81" r="2.7"/><circle cx="18.796" cy="81" r="2.7"/><circle cx="29.972" cy="81" r="2.7"/><circle cx="41.148" cy="81" r="2.7"/><circle cx="52.324" cy="81" r="2.7"/><circle cx="63.5" cy="81" r="2.7"/>
+          <circle cx="7.62" cy="94" r="2.7"/><circle cx="18.796" cy="94" r="2.7"/><circle cx="29.972" cy="94" r="2.7"/><circle cx="41.148" cy="94" r="2.7"/><circle cx="52.324" cy="94" r="2.7"/><circle cx="63.5" cy="94" r="2.7"/>
+          <circle cx="7.62" cy="107" r="2.7"/><circle cx="18.796" cy="107" r="2.7"/><circle cx="29.972" cy="107" r="2.7"/><circle cx="41.148" cy="107" r="2.7"/><circle cx="52.324" cy="107" r="2.7"/><circle cx="63.5" cy="107" r="2.7"/>
+        </g>
+        <g fill="#05070a">
+          <circle cx="7.62" cy="81" r="1.35"/><circle cx="18.796" cy="81" r="1.35"/><circle cx="29.972" cy="81" r="1.35"/><circle cx="41.148" cy="81" r="1.35"/><circle cx="52.324" cy="81" r="1.35"/><circle cx="63.5" cy="81" r="1.35"/>
+          <circle cx="7.62" cy="94" r="1.35"/><circle cx="18.796" cy="94" r="1.35"/><circle cx="29.972" cy="94" r="1.35"/><circle cx="41.148" cy="94" r="1.35"/><circle cx="52.324" cy="94" r="1.35"/><circle cx="63.5" cy="94" r="1.35"/>
+          <circle cx="7.62" cy="107" r="1.35"/><circle cx="18.796" cy="107" r="1.35"/><circle cx="29.972" cy="107" r="1.35"/><circle cx="41.148" cy="107" r="1.35"/><circle cx="52.324" cy="107" r="1.35"/><circle cx="63.5" cy="107" r="1.35"/>
+        </g>
+        <!-- output plate -->
+        <rect x="2.4" y="102.6" width="66.32" height="13.6" rx="1.2" fill="none" stroke="#7d8896" stroke-width="0.3"/>
+
+        <!-- print -->
+        <g font-family="Barlow Condensed, Arial Narrow, sans-serif" text-anchor="middle" fill="#f1f3f6" font-weight="600">
+          <text x="35.56" y="6.4" font-size="3.6" letter-spacing="0.35">SUPERSTAGE</text>
+          <g font-size="1.95"><text x="7.62" y="12.6">TUNE</text><text x="18.796" y="12.6">ENV ±</text><text x="29.972" y="12.6">CHORD</text><text x="41.148" y="12.6">MIX</text><text x="52.324" y="12.6">SUSTAIN</text><text x="63.5" y="12.6">HI-PASS</text></g>
+          <g font-size="1.85"><text x="7.62" y="35.1">OCTAVE</text><text x="18.796" y="35.1">24/12 dB</text><text x="29.972" y="35.1">WAVE</text><text x="41.148" y="35.1">VOICING</text><text x="52.324" y="35.1">LOOP</text><text x="63.5" y="35.1">CHORUS</text></g>
+          <g font-size="1.95"><text x="7.62" y="68.6">DETUNE</text><text x="18.796" y="68.6">CUTOFF</text><text x="29.972" y="68.6">RESO</text><text x="41.148" y="68.6">ATTACK</text><text x="52.324" y="68.6">DEC/REL</text><text x="63.5" y="68.6">VOLUME</text></g>
+          <g font-size="1.75"><text x="7.62" y="86.7">V/OCT</text><text x="18.796" y="86.7">CUTOFF</text><text x="29.972" y="86.7">DETUNE</text><text x="41.148" y="86.7">ATTACK</text><text x="52.324" y="86.7">DEC/REL</text><text x="63.5" y="86.7">VCA</text></g>
+          <g font-size="1.75"><text x="7.62" y="99.7">GATE</text><text x="18.796" y="99.7">ACCENT</text><text x="29.972" y="99.7">PUMP</text><text x="41.148" y="99.7">INVERT</text><text x="52.324" y="99.7">HOLD</text><text x="63.5" y="99.7">LEGATO</text></g>
+          <g font-size="1.75"><text x="7.62" y="112.7">MONO</text><text x="18.796" y="112.7">PITCH</text><text x="29.972" y="112.7">EOE</text><text x="41.148" y="112.7">ENV</text><text x="52.324" y="112.7">LEFT</text><text x="63.5" y="112.7">RIGHT</text></g>
+        </g>
+        <g font-family="IBM Plex Sans, Helvetica, sans-serif" text-anchor="middle" fill="#b4bfcc" font-size="1.55">
+          <text x="7.62" y="37.3">hold: scale</text><text x="29.972" y="37.3">hold: raw</text><text x="63.5" y="37.3">hold: reverb</text>
+          <g font-size="1.35" fill="#a8b3c2" font-weight="600" text-anchor="start"><text x="2.4" y="76.6">CV IN</text><text x="2.4" y="89.6">GATE IN</text><text x="2.4" y="102.0">OUT</text></g>
+          <text x="35.56" y="122.4" font-size="1.45" fill="#6f7b8b">hold a button + move its slider: that column's CV amount</text>
+        </g>
+      </svg>

@@ -13,4 +13,5 @@ firmware/build_output/*.hex
 firmware/archive/
 listening/*.wav
 superstage_demo.wav
+release/
 .DS_Store
