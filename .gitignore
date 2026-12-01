@@ -1,0 +1,16 @@
+# Build products
+build/
+dep/
+dist/
+plugin.dylib
+__pycache__/
+*.elf
+
+# Large audio: firmware images are archived per version in firmware/archive
+# (see firmware/archive.sh), listening renders are regenerated
+firmware/build_output/*.wav
+firmware/build_output/*.hex
+firmware/archive/
+listening/*.wav
+superstage_demo.wav
+.DS_Store

@@ -1,0 +1,23 @@
+{
+  "slug": "Superstage",
+  "name": "Superstage",
+  "version": "2.0.0",
+  "license": "MIT",
+  "brand": "Superstage",
+  "author": "",
+  "authorEmail": "",
+  "authorUrl": "",
+  "pluginUrl": "",
+  "manualUrl": "",
+  "sourceUrl": "",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "Superstage",
+      "name": "Superstage",
+      "description": "JP-8000-style supersaw voice laid out like Mutable Instruments Stages, for testing a Stages alt-firmware before flashing",
+      "tags": ["Synth voice", "Oscillator", "Filter", "Envelope generator", "Chorus"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="71.12mm" height="128.5mm" viewBox="0 0 71.12 128.5">
+  <!-- 14 HP. Labels are drawn by the module widget (Rack ignores SVG text). -->
+  <rect x="0" y="0" width="71.12" height="128.5" fill="#d6d6d1"/>
+  <rect x="0" y="0" width="71.12" height="1.2" fill="#c3c3bd"/>
+  <rect x="0" y="127.3" width="71.12" height="1.2" fill="#c3c3bd"/>
+
+  <!-- Column guides between segments -->
+  <g stroke="#bdbdb6" stroke-width="0.25">
+    <line x1="13.208" y1="9" x2="13.208" y2="71"/>
+    <line x1="24.384" y1="9" x2="24.384" y2="71"/>
+    <line x1="35.56" y1="9" x2="35.56" y2="71"/>
+    <line x1="46.736" y1="9" x2="46.736" y2="71"/>
+    <line x1="57.912" y1="9" x2="57.912" y2="71"/>
+  </g>
+
+  <!-- Chord column accent (knob 3) -->
+  <rect x="24.884" y="8.6" width="10.176" height="14.6" rx="1.2" fill="#c9cbc3" stroke="#a9ab9f" stroke-width="0.25"/>
+
+  <!-- Envelope columns (4-5) bracket -->
+  <path d="M36.6 72.2 H51.3" stroke="#8b8d84" stroke-width="0.35" fill="none"/>
+  <path d="M36.6 71.4 V72.2 M51.3 71.4 V72.2" stroke="#8b8d84" stroke-width="0.35" fill="none"/>
+
+  <!-- Jack field -->
+  <rect x="1.6" y="75.2" width="67.92" height="42.4" rx="1.6" fill="#c7c8c2"/>
+  <line x1="3" y1="88.6" x2="68.12" y2="88.6" stroke="#b3b4ad" stroke-width="0.25"/>
+  <line x1="3" y1="101.6" x2="68.12" y2="101.6" stroke="#b3b4ad" stroke-width="0.25"/>
+
+  <!-- Outputs: all six are live, one dark plate with column dividers -->
+  <rect x="2.62" y="102.2" width="65.88" height="14.4" rx="1.4" fill="#3b4148"/>
+  <g stroke="#59616a" stroke-width="0.25">
+    <line x1="13.208" y1="103.4" x2="13.208" y2="115.4"/>
+    <line x1="24.384" y1="103.4" x2="24.384" y2="115.4"/>
+    <line x1="35.56" y1="103.4" x2="35.56" y2="115.4"/>
+    <line x1="46.736" y1="103.4" x2="46.736" y2="115.4"/>
+    <line x1="57.912" y1="103.4" x2="57.912" y2="115.4"/>
+  </g>
+</svg>
